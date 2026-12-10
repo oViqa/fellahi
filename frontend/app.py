@@ -1,4 +1,4 @@
-"""FELLAH AI - Streamlit UI. Presentation only: every value shown comes from the FastAPI backend."""
+"""FELLAHI - Streamlit UI. Presentation only: every value shown comes from the FastAPI backend."""
 from __future__ import annotations
 
 import json
@@ -22,7 +22,7 @@ OPS = {"X-Demo-Token": "demo-operator-token"}
 SCEN = {"normal": "normal", "water_cut": "water cut", "price_drop": "price −20%", "combined": "combined shock",
         "rain_surplus": "rain surplus"}
 
-st.set_page_config(page_title="FELLAH AI", page_icon="🍅", layout="wide")
+st.set_page_config(page_title="FELLAHI", page_icon="🍅", layout="wide")
 T.inject()
 
 
