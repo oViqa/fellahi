@@ -1,0 +1,55 @@
+{
+  "_label": "CURATED DEMO EVIDENCE for tomato leaf symptoms. Paraphrased general extension knowledge for the demo; must be validated by an agronomist before any pilot. No chemical dosages by design.",
+  "entries": [
+    {
+      "evidence_id": "KB-TOM-01",
+      "hypothesis": "early_blight",
+      "label": "Early blight (Alternaria) - possible",
+      "signs": ["dark brown spots", "concentric rings (target pattern)", "starts on older/lower leaves", "yellow halo around spots"],
+      "keywords": ["kehla", "k7la", "b9a3", "t7t", "te7tanin", "l9dam", "sefra", "sfer", "dwayer", "7l9at"],
+      "distinguishing_check": "Look for concentric rings inside the spots on the oldest leaves.",
+      "source": "Curated extension summary (demo); cf. FAO/plant-protection extension guides"
+    },
+    {
+      "evidence_id": "KB-TOM-02",
+      "hypothesis": "septoria_leaf_spot",
+      "label": "Septoria leaf spot - possible",
+      "signs": ["many small round spots", "grey/white centres with dark margins", "tiny black dots in centre", "lower leaves first"],
+      "keywords": ["b9a3", "sghar", "bzzaf", "rmadi", "byed", "te7tanin"],
+      "distinguishing_check": "Count spot size: many spots under 3 mm with pale centres point to Septoria.",
+      "source": "Curated extension summary (demo)"
+    },
+    {
+      "evidence_id": "KB-TOM-03",
+      "hypothesis": "late_blight",
+      "label": "Late blight (Phytophthora) - possible, urgent if confirmed",
+      "signs": ["large water-soaked grey-green patches", "white mould on underside in humid weather", "fast spread", "can affect stems and fruit"],
+      "keywords": ["mfazzga", "mbllla", "ftir", "byed", "t7t", "kbar", "dghya", "zr3a kamla"],
+      "distinguishing_check": "Check the underside of leaves early morning for white fuzzy growth and look at stems.",
+      "source": "Curated extension summary (demo)"
+    },
+    {
+      "evidence_id": "KB-TOM-04",
+      "hypothesis": "abiotic_stress",
+      "label": "Water or nutrient stress / sunscald - possible",
+      "signs": ["uniform yellowing", "leaf edges browning", "no distinct spots", "linked to irregular irrigation"],
+      "keywords": ["sefra", "sfer", "yabsa", "ma", "l-ma", "chems"],
+      "distinguishing_check": "Compare with irrigation history: irregular watering and uniform yellowing without rings suggest stress rather than disease.",
+      "source": "Curated extension summary (demo)"
+    },
+    {
+      "evidence_id": "KB-TOM-SAFE",
+      "hypothesis": "safety_rule",
+      "label": "Safe-handling rule",
+      "signs": [],
+      "keywords": [],
+      "distinguishing_check": "Do not apply any pesticide without a confirmed diagnosis and advice from a licensed adviser; follow product labels and official authorisations.",
+      "source": "FELLAH AI design boundary (spec v3.0 p.3, FR-05)"
+    }
+  ],
+  "harvest_readiness": {
+    "evidence_id": "KB-TOM-HARVEST",
+    "rule": "Fruiting stage: fruit at breaker stage (first colour) can be harvested and will ripen off the vine; first pick expected within about 7 days in the synthetic fixture.",
+    "source": "Curated crop-stage rule (demo)"
+  }
+}

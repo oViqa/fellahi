@@ -1,0 +1,17 @@
+{
+  "_label": "RECORDED SYNTHETIC weather fixture (Open-Meteo-style shape). Used instead of a live call so the demo runs offline. Not a real forecast.",
+  "evidence_id": "WX-FIX-2026-12-10",
+  "collected_at": "2026-12-10T06:00:00",
+  "source": "Recorded fixture (synthetic)",
+  "horizon_days": 10,
+  "et0_mm_daily": [1.8, 2.0, 2.1, 1.9, 2.2, 2.0, 1.9, 2.1, 2.0, 2.0],
+  "rain_mm_total": 10.0,
+  "assumptions": {
+    "kc": 1.10,
+    "kc_source": "FAO-56 tomato mid-season Kc (approx. 1.15) rounded down for the synthetic fixture",
+    "rain_effectiveness": 0.8,
+    "soil_water_available_mm": 5.2,
+    "irrigation_efficiency": 0.8,
+    "irrigation_method": "drip (synthetic)"
+  }
+}

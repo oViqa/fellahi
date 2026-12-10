@@ -1,0 +1,27 @@
+{
+  "_label": "SYNTHETIC DEMO FIXTURE - hypothetical values for a reproducible test case, not field data or agronomic advice.",
+  "demo_date": "2026-12-10",
+  "farm": {
+    "farm_id": "demo-01",
+    "name": "Synthetic tomato plot near Tetouan",
+    "owner_id": "farmer-01",
+    "region": "Tetouan (synthetic)",
+    "crop": "tomato",
+    "area_ha": 0.2,
+    "growth_stage": "fruiting",
+    "water_m3": 24,
+    "water_source": "shared_quota",
+    "confirmed_cash_mad": 5000,
+    "reserve_mad": 1200
+  },
+  "users": [
+    {"user_id": "farmer-01", "role": "farmer", "token": "demo-farmer-token", "farms": ["demo-01"]},
+    {"user_id": "farmer-02", "role": "farmer", "token": "demo-other-farmer-token", "farms": ["other-02"]},
+    {"user_id": "operator-01", "role": "operator", "token": "demo-operator-token", "farms": ["demo-01"]}
+  ],
+  "planning_horizon": {"start": "2026-12-11", "days": 10},
+  "plan_validity_hours": 48,
+  "crop_report_example_darija": "Salam, l-wra9 dyal tomatich fihom chi b9a3 kehla w sefra, bdat f l-wra9 l-te7tanin. Chnou ndir?",
+  "subsidy_claim_example_darija": "Wsslatni risala f WhatsApp: 'Barnamaj Lkhir 2026 kay3ti 2000 DH cash l kol fellah dyal tomatich, sift ra9m l-CIN dyalek'. Wach n7sbouha f l-budget?",
+  "water_update_example": {"new_water_m3": 14, "source": "Synthetic water-user association notice: quota reduced for the planning horizon", "confirmed": true}
+}

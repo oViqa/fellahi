@@ -1,0 +1,24 @@
+{
+  "_label": "CURATED OFFICIAL-SOURCE FIXTURE for ASSAS Investigator. Synthetic placeholder extracts standing in for curated official documents; kept separate from farm data. Not real programme terms.",
+  "sources": [
+    {
+      "source_id": "OFFSRC-01",
+      "title": "Synthetic notice: drip-irrigation equipment aid",
+      "programmes": ["drip irrigation equipment aid"],
+      "text": "Aid applies to drip-irrigation equipment purchases, is paid after installation on presentation of invoices, and is requested through the official agricultural office. It is not a direct cash transfer per farmer.",
+      "published_at": "2026-03-01",
+      "provenance": "curated fixture"
+    },
+    {
+      "source_id": "OFFSRC-02",
+      "title": "Synthetic notice: official channels",
+      "programmes": [],
+      "text": "Official agricultural assistance programmes are listed on the ministry portal and at the local agricultural office. Requests for identity-card numbers through messaging apps are not an official channel.",
+      "published_at": "2026-01-15",
+      "provenance": "curated fixture"
+    }
+  ],
+  "known_programmes": {
+    "drip irrigation equipment aid": {"source_id": "OFFSRC-01", "cash_per_farmer_mad": null}
+  }
+}

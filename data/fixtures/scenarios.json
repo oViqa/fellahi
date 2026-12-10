@@ -1,0 +1,50 @@
+{
+  "_label": "SYNTHETIC L-KHATAR scenario library. Fixed, documented assumptions; calculators apply them deterministically. Scenario water caps are always min(scenario cap, current confirmed water).",
+  "library": [
+    {
+      "scenario_id": "normal",
+      "name": "Normal conditions",
+      "water_cap_m3": null,
+      "price_factor": 1.0,
+      "gross_override_mad": {},
+      "applies_when": "always",
+      "assumption": "Cap = current confirmed water. Gross proceeds = SOUK modeled proceeds."
+    },
+    {
+      "scenario_id": "water_cut",
+      "name": "Water cut",
+      "water_cap_m3": 16,
+      "price_factor": 1.0,
+      "gross_override_mad": {},
+      "applies_when": "water_source_is_quota",
+      "assumption": "Cap = min(16 m3, current water). A plan that fits the cap keeps its modeled proceeds; a plan that exceeds it is infeasible."
+    },
+    {
+      "scenario_id": "price_drop",
+      "name": "Price drop 20%",
+      "water_cap_m3": null,
+      "price_factor": 0.8,
+      "gross_override_mad": {},
+      "applies_when": "plan_includes_sale",
+      "assumption": "Gross proceeds = 80% of normal modeled proceeds; costs unchanged."
+    },
+    {
+      "scenario_id": "combined",
+      "name": "Combined shock (water cut + low price)",
+      "water_cap_m3": 16,
+      "price_factor": null,
+      "gross_override_mad": {"B": 5800, "C": 4800},
+      "applies_when": "water_source_is_quota_and_plan_includes_sale",
+      "assumption": "Cap = min(16 m3, current water). Explicit synthetic gross proceeds: B 5,800 MAD, C 4,800 MAD. A has no value because it exceeds the cap; a feasible plan without an explicit value is treated as unassessable."
+    },
+    {
+      "scenario_id": "rain_surplus",
+      "name": "Heavy rain surplus",
+      "water_cap_m3": null,
+      "price_factor": 1.0,
+      "gross_override_mad": {},
+      "applies_when": "forecast_rain_mm_at_least_30",
+      "assumption": "Only selected when the forecast has 30 mm of rain or more in the horizon."
+    }
+  ]
+}

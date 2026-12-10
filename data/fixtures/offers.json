@@ -1,0 +1,10 @@
+{
+  "_label": "SYNTHETIC dated buyer offers. Clearly fictional buyers; no live scraping; no binding sale.",
+  "freshness_days": 7,
+  "offers": [
+    {"offer_id": "OFF-1", "buyer": "Synthetic wholesale market buyer", "offered_at": "2026-12-08", "valid_until": "2026-12-25", "price_mad_per_kg": 4.50, "transport_mad_per_kg": 0.50, "commission_pct": 0.0},
+    {"offer_id": "OFF-2", "buyer": "Synthetic local cooperative (farm pickup)", "offered_at": "2026-12-09", "valid_until": "2026-12-22", "price_mad_per_kg": 3.90, "transport_mad_per_kg": 0.0, "commission_pct": 0.0},
+    {"offer_id": "OFF-3", "buyer": "Synthetic intermediary at farm gate", "offered_at": "2026-12-07", "valid_until": "2026-12-20", "price_mad_per_kg": 4.20, "transport_mad_per_kg": 0.0, "commission_pct": 8.0},
+    {"offer_id": "OFF-4", "buyer": "Synthetic hotel supplier (stale)", "offered_at": "2026-11-20", "valid_until": "2026-12-01", "price_mad_per_kg": 5.00, "transport_mad_per_kg": 0.30, "commission_pct": 0.0}
+  ]
+}

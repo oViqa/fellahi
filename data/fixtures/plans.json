@@ -1,0 +1,49 @@
+{
+  "_label": "SYNTHETIC candidate plan templates for one planning horizon. Water, cost and expected yield are hypothetical fixture inputs. Gross proceeds are NOT stored here: SOUK derives them from expected_yield_kg x best fresh net offer price.",
+  "templates": [
+    {
+      "option": "A",
+      "name": "Production (full ETc irrigation)",
+      "water_m3": 22,
+      "cost_mad": 3000,
+      "expected_yield_kg": 2250,
+      "irrigation_strategy": "100% of modeled crop water demand",
+      "actions": [
+        {"type": "inspect", "title": "Chouf l-wra9 l-te7tanin w sowwer l-b9a3 mn 9rib (l-fou9 w t-te7t)", "title_en": "Inspect lower leaves; photograph spots close-up (both sides)"},
+        {"type": "irrigate", "title": "S9i 22 m3 f 10 ayyam (~2.2 m3/nhar), f s-sba7", "title_en": "Irrigate 22 m3 over 10 days (~2.2 m3/day), mornings"},
+        {"type": "harvest_prep", "title": "Wjjed l-9tif dyal l-7ebba li bdat t7mar", "title_en": "Prepare harvest of fruit at breaker stage"},
+        {"type": "contact_buyer", "title": "Tsel b l-mochtari w t2akked mn t-taman (bla ma tsiyni)", "title_en": "Call the buyer to confirm price (no binding sale)"}
+      ]
+    },
+    {
+      "option": "B",
+      "name": "Balanced (moderate deficit irrigation)",
+      "water_m3": 15,
+      "cost_mad": 2400,
+      "expected_yield_kg": 1950,
+      "irrigation_strategy": "about 68% of modeled crop water demand",
+      "actions": [
+        {"type": "inspect", "title": "Chouf l-wra9 l-te7tanin w sowwer l-b9a3 mn 9rib (l-fou9 w t-te7t)", "title_en": "Inspect lower leaves; photograph spots close-up (both sides)"},
+        {"type": "sanitation", "title": "7iyed l-wra9 li fihom b9a3 bzzaf w 7tthom f chkara", "title_en": "Remove heavily spotted leaves and bag them"},
+        {"type": "irrigate", "title": "S9i 15 m3 f 10 ayyam (~1.5 m3/nhar), f s-sba7, bla ma tfazzg l-wra9", "title_en": "Irrigate 15 m3 over 10 days (~1.5 m3/day), mornings, keep foliage dry"},
+        {"type": "contact_buyer", "title": "Tsel b l-mochtari w t2akked mn t-taman (bla ma tsiyni)", "title_en": "Call the buyer to confirm price (no binding sale)"}
+      ]
+    },
+    {
+      "option": "C",
+      "name": "Conservative (strong deficit irrigation)",
+      "water_m3": 12,
+      "cost_mad": 1800,
+      "expected_yield_kg": 1700,
+      "irrigation_strategy": "about 55% of modeled crop water demand",
+      "actions": [
+        {"type": "inspect", "title": "Chouf l-wra9 l-te7tanin w sowwer l-b9a3 mn 9rib (l-fou9 w t-te7t)", "title_en": "Inspect lower leaves; photograph spots close-up (both sides)"},
+        {"type": "sanitation", "title": "7iyed l-wra9 li fihom b9a3 bzzaf w 7tthom f chkara", "title_en": "Remove heavily spotted leaves and bag them"},
+        {"type": "irrigate", "title": "S9i 12 m3 f 10 ayyam (~1.2 m3/nhar), f s-sba7, bla ma tfazzg l-wra9", "title_en": "Irrigate 12 m3 over 10 days (~1.2 m3/day), mornings, keep foliage dry"},
+        {"type": "contact_buyer", "title": "Tsel b l-mochtari w t2akked mn t-taman (bla ma tsiyni)", "title_en": "Call the buyer to confirm price (no binding sale)"}
+      ]
+    }
+  ],
+  "authorized_action_types": ["inspect", "sanitation", "irrigate", "harvest_prep", "contact_buyer", "record_observation"],
+  "_authorized_note": "In-app tasks only. Pump commands, payments, binding sales and chemical applications are outside the MVP boundary."
+}
