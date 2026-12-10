@@ -1,4 +1,4 @@
-# FELLAH AI — MVP (spec v3.0)
+# FELLAHI — MVP (spec v3.1)
 
 Agentic decision support for a **synthetic** 0.2 ha tomato farm near Tétouan. A farmer reports leaf spots in Darija.
 L-M3ALLEM routes the report to the specialists, the Decision Council picks the most robust feasible plan, the farmer
