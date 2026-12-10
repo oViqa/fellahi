@@ -140,3 +140,15 @@ Demo identity is set with the `X-Demo-Token` header: `demo-farmer-token`, `demo-
 - Runs execute synchronously inside the request. Single-user SQLite only.
 - No privacy delete/export endpoints (NFR‑03) and no latency metrics (NFR‑04).
 - `/demo/seed` is unauthenticated on an empty DB by design (sandbox reset). After seeding, it requires the operator token.
+
+## Hosting on Streamlit Community Cloud
+
+The UI can run alone: when no API answers at `FELLAH_API_URL` (default `http://127.0.0.1:8000`), `frontend/app.py`
+starts the same FastAPI app in a background thread and seeds the demo farm once. To deploy:
+
+1. Go to https://share.streamlit.io and sign in with GitHub.
+2. **Create app** → repository `oViqa/fellah-ai`, branch `main`, main file path `frontend/app.py`.
+3. Under **Advanced settings**, pick Python 3.12. No secrets are needed (local rules, no LLM).
+4. Deploy. The SQLite demo database is temporary and is reset whenever the app restarts; use **01 · seed scenario** to reset it by hand.
+
+Set `FELLAH_EMBED_API=0` to turn the embedded backend off.

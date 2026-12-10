@@ -26,6 +26,42 @@ st.set_page_config(page_title="FELLAH AI", page_icon="🍅", layout="wide")
 T.inject()
 
 
+@st.cache_resource(show_spinner="Starting the FELLAH AI backend…")
+def ensure_backend(url: str) -> str:
+    """Single-process hosting (e.g. Streamlit Community Cloud): if no API answers at `url`, start the same
+    FastAPI app in a background thread of this process and seed the demo farm once. Locally, run_demo.sh
+    already runs the API, so this just finds it and returns."""
+    import threading
+    import time
+
+    def up() -> bool:
+        try:
+            return requests.get(url + "/health", timeout=2).ok
+        except requests.RequestException:
+            return False
+
+    if up():
+        return "external"
+    import uvicorn
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    from backend.api.main import app as fastapi_app
+
+    port = int(url.rsplit(":", 1)[1])
+    server = uvicorn.Server(uvicorn.Config(fastapi_app, host="127.0.0.1", port=port, log_level="warning"))
+    threading.Thread(target=server.run, daemon=True).start()
+    for _ in range(120):
+        if up():
+            break
+        time.sleep(0.25)
+    if requests.get(f"{url}/farms/{FARM}/state", headers=FARMER, timeout=10).status_code != 200:
+        requests.post(url + "/demo/seed", headers=OPS, timeout=30)
+    return "embedded"
+
+
+if os.environ.get("FELLAH_EMBED_API", "1") != "0":
+    ensure_backend(API)
+
+
 def api(method: str, path: str, headers=None, **kw):
     try:
         r = requests.request(method, API + path, headers=headers or {}, timeout=60, **kw)
