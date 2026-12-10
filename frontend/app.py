@@ -58,12 +58,12 @@ if code != 200:
 
 # ------------------------------------------------------------------ sidebar = explorer
 with st.sidebar:
-    st.markdown('<div class="fx-explorer">Explorer</div>', unsafe_allow_html=True)
+    st.markdown('<div class="sl-side-h">FELLAH AI</div>', unsafe_allow_html=True)
     start_idx = 1 if st.query_params.get("view") == "mission" else 0   # deep link: ?view=mission
-    view = st.radio("▾ FELLAH-AI", ["farmer.view", "mission_control.sh"], index=start_idx,
-                    format_func=lambda v: "▸ " + v)
+    view = st.radio("Views", ["farmer", "mission"], index=start_idx,
+                    format_func=lambda v: "01 · Farmer view" if v == "farmer" else "02 · Mission control")
     if farm:
-        st.markdown(f"""<div class="fx-neo">
+        st.markdown(f"""<div class="sl-neo">
 <b>farm</b>@<b>{esc(farm['farm_id'])}</b><br>
 ──────────────<br>
 crop&nbsp;&nbsp;&nbsp;: <span>{esc(farm['crop'])} · {esc(farm['growth_stage'])}</span><br>
@@ -77,19 +77,53 @@ stat_items = ([("water · confirmed", fmt(farm["water_m3"]), "m³"), ("confirmed
                ("reserve", fmt(farm["reserve_mad"]), "MAD"), ("spend limit", fmt(farm["spend_limit_mad"]), "MAD"),
                ("state version", f"v{farm['state_version']}", "")] if farm else [])
 
+badges = [("synthetic data", "warn"), (mode_label, "on"), ("no payments · no pumps · no dosages", "")]
+
+
+def agent_status(detail: dict | None) -> dict:
+    """Which agents really worked in a run (from its persisted specialist results)."""
+    if not detail:
+        return {}
+    out = {"l-m3allem": "ran"}
+    for r in detail["specialist_results"]:
+        out[r["agent"]] = "reused" if r.get("reused_from_run") else "ran"
+    return out
+
+
+def council_line(detail: dict | None) -> str:
+    dec = ((detail or {}).get("run", {}).get("summary") or {}).get("decision")
+    if not dec:
+        return "not needed in this run (no confirmed change to farm state)."
+    if dec["status"] == "no_feasible_plan":
+        return f"found no feasible plan — blocked by {', '.join(dec['blocking_constraints'])}; escalated, never relaxed."
+    best = dec["ranking"][0]
+    rej = ", ".join(f"{k}" for k in dec["rejected"]) or "none"
+    return (f"selected plan {dec['selected_option']} — best worst-case net {fmt(best['worst_case_net_mad'])} MAD "
+            f"across {len(dec['scenarios'])} scenarios; rejected: {rej}.")
+
+
+def guardian_line() -> str:
+    _, sec = api("GET", "/security/events", OPS)
+    denies = sum(a["decision"] == "deny" for a in sec["audit"])
+    return (f"{len(sec['audit'])} tool calls checked by the policy gateway · {denies} denied · "
+            f"{len(sec['alerts'])} alert(s) raised.")
+
+
 # ================================================================== FARMER VIEW
-if view == "farmer.view":
-    T.topbar("~/farm/demo-01", mode_label, not llm_on)
-    T.hero("whoami", "fellah<em>.ai</em>", "your farm team, in darija — water · crop · money · market")
+if view == "farmer":
+    T.header("FARMER VIEW", "One coordinated", "farm plan",
+             "Write in Darija. Water, crop health, money and market are checked together.",
+             "No expensive infrastructure required.", "01 / 02", badges)
     if not farm:
-        T.term("status", "Ma kayn 7ta data. Open mission_control.sh and run 01 · seed.", "No demo data yet. Seed it from Mission Control.", "warn")
+        T.term("FELLAH AI", "Ma kayn 7ta data. Open Mission control and run 01 · seed scenario.",
+               "No demo data yet. Seed it from Mission control.", "warn")
         st.stop()
     T.stats(stat_items)
     _, fx = api("GET", "/fixtures")
     left, right = st.columns([3, 2], gap="large")
 
     with left:
-        T.title("chat.darija", "kteb lina b d-darija")
+        T.title("Kteb lina b d-darija", "write to your farm team", "01")
         text = st.text_area("Message", value=fx["demo_farm"]["crop_report_example_darija"], height=96,
                             label_visibility="collapsed")
         c1, c2 = st.columns([3, 2])
@@ -107,11 +141,11 @@ if view == "farmer.view":
         st.write("")
         code, cur = api("GET", f"/farms/{FARM}/plans/current", FARMER)
         plan = cur.get("plan") if code == 200 else None
-        T.title("plan.md", plan["plan_id"] if plan else "")
+        T.title("L-plan", plan["plan_id"] if plan else "", "02")
         if plan:
             exp = plan["explanation"]
             approved = plan["status"] == "approved"
-            T.term("l-m3allem --explain", exp["darija"], exp["english"], "ok" if approved else "info")
+            T.term("L-M3ALLEM · " + ("approved plan" if approved else "recommendation"), exp["darija"], exp["english"], "ok" if approved else "info")
             T.meta([("status", plan["status"]), ("state", f"v{plan['state_version']}"),
                     ("hash", plan["content_hash"][:12] + "…"), ("expires", plan["expires_at"][:16].replace("T", " ")),
                     ("text", exp["mode"])])
@@ -126,24 +160,24 @@ if view == "farmer.view":
         else:
             last = st.session_state.get("last_explanation")
             if last:
-                T.term("l-m3allem --explain", last["darija"], last["english"], "warn")
+                T.term("L-M3ALLEM", last["darija"], last["english"], "warn")
             else:
-                T.term("l-m3allem --explain", "Ma kayn 7ta plan daba. Sift chi message.",
+                T.term("L-M3ALLEM", "Ma kayn 7ta plan daba. Sift chi message.",
                        "No plan yet. Send a message.", "info")
 
     with right:
         code, clar = api("GET", f"/farms/{FARM}/clarifications", FARMER)
         open_q = [c for c in clar if c["status"] == "open"][:3] if code == 200 else []
         if open_q:
-            T.title("questions.log", f"{len(open_q)} open")
+            T.title("FELLAH AI kaysowlek", f"{len(open_q)} open", "03")
             for q in open_q:
-                T.term("fellah-ai --ask" + (" --blocking" if q["blocking"] else ""), q["question_darija"],
+                T.term("question" + (" · blocking" if q["blocking"] else " · optional"), q["question_darija"],
                        q["question_en"], "err" if q["blocking"] else "warn")
                 st.write("")
         code, tasks = api("GET", f"/farms/{FARM}/tasks", FARMER)
         tasks = tasks if code == 200 else []
         n_open = sum(t["status"] == "open" for t in tasks)
-        T.title("tasks.todo", f"{n_open} open · {len(tasks) - n_open} closed")
+        T.title("Tasks", f"{n_open} open · {len(tasks) - n_open} closed", "04")
         with st.container(border=True):
             if tasks:
                 T.rows([("●" if t["status"] == "open" else "○", t["title"],
@@ -151,16 +185,22 @@ if view == "farmer.view":
             else:
                 T.rows([("○", "Ma kayn 7ta mohimma.", "Tasks appear only after you approve a plan.", True)])
 
+    st.write("")
+    T.title("Who worked on this plan", "live from the plan's run", "05")
+    pdetail = api("GET", f"/runs/{plan['run_id']}", FARMER)[1] if plan else None
+    T.staircase(agent_status(pdetail), council_line(pdetail),
+                "monitors every AI tool call and blocks unauthorized decisions before they happen.")
+
 # ================================================================== MISSION CONTROL
 else:
-    T.topbar("~/mission-control", mode_label, not llm_on)
-    T.hero("./mission_control.sh --farm demo-01", "mission<em>.control</em>",
-           "real execution trace · agent findings · scenario stress-test · assas security log")
+    T.header("MISSION CONTROL", "Every decision,", "traced and checked",
+             "Real execution trace, agent findings, scenario stress-test and the ASSAS security log.",
+             "Same backend as the farmer — nothing is staged.", "02 / 02", badges)
     if farm:
         T.stats(stat_items)
     _, fx = api("GET", "/fixtures")
 
-    T.title("controls.sh", "buttons 02 · 03 · 05 use fixed idempotency keys — clicking twice replays, never duplicates")
+    T.title("Demo controls", "02 · 03 · 05 use fixed idempotency keys: clicking twice replays, never duplicates", "01")
     w = fx["demo_farm"]["water_update_example"]
     b = st.columns(5)
     action = None
@@ -190,7 +230,7 @@ else:
         with st.expander("last response · raw backend json"):
             st.json(st.session_state["mc_last"])
     if not farm:
-        T.term("status", "No demo data yet. Run 01 · seed scenario.", tone="warn")
+        T.term("FELLAH AI", "No demo data yet. Run 01 · seed scenario.", tone="warn")
         st.stop()
 
     code, runs = api("GET", f"/farms/{FARM}/runs", OPS)
@@ -198,14 +238,16 @@ else:
     run_ids = [r["run_id"] for r in runs]
     labels = {r["run_id"]: f"{r['status']} · {r['run_id'][-6:]}" for r in runs}
     with st.sidebar:
-        st.markdown('<div class="fx-explorer" style="margin-top:1rem">▾ runs</div>', unsafe_allow_html=True)
+        st.markdown('<div class="sl-side-h" style="margin-top:1.2rem">Runs</div>', unsafe_allow_html=True)
         decision_idx = next((i for i, r in enumerate(runs) if r["plan_id"] or r["status"] == "escalated"), 0)
         sel = st.selectbox("run", run_ids, index=decision_idx, format_func=lambda x: labels.get(x, x),
                            label_visibility="collapsed") if run_ids else None
     detail = api("GET", f"/runs/{sel}", OPS)[1] if sel else None
 
     st.write("")
-    tabs = st.tabs(["trace.log", "agents.json", "scenarios.csv", "evidence.db", "assas.audit", "plans.md", "fixtures/"])
+    T.title("Agent team for this run", sel or "", "02")
+    T.staircase(agent_status(detail), council_line(detail), guardian_line())
+    tabs = st.tabs(["Trace", "Agents", "Scenarios", "Evidence", "ASSAS audit", "Plans & tasks", "Fixtures"])
 
     with tabs[0]:
         if detail:
@@ -218,9 +260,9 @@ else:
                 lines.append(f'<div class="l"><span class="n">{t["seq"]:02d}</span><span class="st">{esc(t["state"])}</span>'
                              f'<span class="a">{esc(t["actor"])}</span><span class="d">{esc(t["action"])} '
                              f'<i>{esc(d[:320])}{"…" if len(d) > 320 else ""}</i></span></div>')
-            st.markdown(f'<div class="fx-log">{"".join(lines)}</div>', unsafe_allow_html=True)
+            st.markdown(f'<div class="sl-log">{"".join(lines)}</div>', unsafe_allow_html=True)
         else:
-            T.term("tail -f trace.log", "No runs yet.", tone="warn")
+            T.term("trace", "No runs yet.", tone="warn")
 
     with tabs[1]:
         if detail:
@@ -256,13 +298,13 @@ else:
                 win = "win" if opt == dec["selected_option"] else ""
                 body += f'<tr class="{win}"><td>plan {esc(opt)}{" ★" if win else ""}</td>{cells}{wc}</tr>'
             T.title("net proceeds · MAD", "gross − cost per scenario; ✗ = hard-constraint violation; ★ = selected (max-min)")
-            st.markdown(f'<table class="fx-table"><tr><th>plan</th>{head}<th>worst case</th></tr>{body}</table>',
+            st.markdown(f'<table class="sl-table"><tr><th>plan</th>{head}<th>worst case</th></tr>{body}</table>',
                         unsafe_allow_html=True)
             st.write("")
             if dec["status"] == "no_feasible_plan":
-                T.term("decision-council", f"No feasible plan. Blocking: {', '.join(dec['blocking_constraints'])}", tone="err")
+                T.term("Decision council", f"No feasible plan. Blocking: {', '.join(dec['blocking_constraints'])}", tone="err")
             else:
-                T.term("decision-council --select",
+                T.term("Decision council · selected",
                        f"plan {dec['selected_option']} · remaining cash {fmt(dec['remaining_cash_mad'])} MAD · "
                        f"remaining water {fmt(dec['remaining_water_m3'])} m³", tone="ok")
             if dec["rejected"]:
@@ -273,7 +315,7 @@ else:
             T.title("scenario assumptions", "fixture inputs · applied by deterministic calculators")
             st.dataframe(pd.DataFrame(fx["scenarios"]["library"]), width="stretch", hide_index=True)
         else:
-            T.term("decision-council", "Select a run that reached the Council (crop report or water update) in the sidebar.",
+            T.term("Decision council", "Select a run that reached the Council (crop report or water update) in the sidebar.",
                    tone="warn")
 
     with tabs[3]:
@@ -330,8 +372,5 @@ else:
             T.title("farm fixture")
             st.json(fx["demo_farm"], expanded=False)
 
-# ------------------------------------------------------------------ status bar
-T.statusbar([("⎇ main", "g"), ("✓ 0 problems", "g"),
-             (f"farm {FARM}", "c"), (f"state v{farm['state_version']}" if farm else "state —", ""),
-             (f"water {fmt(farm['water_m3'])} m³" if farm else "", "")],
-            f"{mode_label} · UTF-8 · synthetic demo")
+# ------------------------------------------------------------------ footer band
+T.footer(f"farm {FARM} · state v{farm['state_version'] if farm else '—'} · {mode_label} · synthetic demo data")

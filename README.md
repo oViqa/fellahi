@@ -60,21 +60,21 @@ or changes a number or drops the plan letter. Any failure falls back to local ru
 
 ## 3-minute demo
 
-Open http://127.0.0.1:8501. The sidebar ("Explorer") switches between **farmer.view** and **mission_control.sh**; http://127.0.0.1:8501/?view=mission opens Mission Control directly. Control buttons are numbered `01`–`05`.
+Open http://127.0.0.1:8501. The sidebar switches between **01 · Farmer view** and **02 · Mission control**; http://127.0.0.1:8501/?view=mission opens Mission Control directly. Control buttons are numbered `01`–`05`.
 
 | Farmer view | Mission Control |
 |---|---|
 | ![Farmer](docs/screenshots/farmer.png) | ![Mission Control](docs/screenshots/mission-control.png) |
 
-The UI uses a dark terminal/IDE theme (`frontend/theme.py`, `.streamlit/config.toml`). JetBrains Mono loads from Google Fonts when online and falls back to a local monospace font offline.
+The UI follows the pitch-deck style (`frontend/theme.py`, `.streamlit/config.toml`): Playfair Display for titles, JetBrains Mono for everything else, lime/neon-green glass accents, and a live agent "staircase" that lights up the specialists that actually ran (or were reused) in the selected run. Fonts load from Google Fonts when online and fall back to local serif/monospace fonts offline.
 
 | Time | Where | Click | What to point out |
 |---|---|---|---|
 | 0:00 | Mission Control | **01 · seed scenario** | Fresh DB: 24 m³, 5,000 MAD cash, 1,200 reserve, 3,800 spend limit, state v1. *SYNTHETIC* and *local rules* badges. |
-| 0:15 | Mission Control | **02 · crop report** | **trace.log**: RECEIVED→ROUTING→INVESTIGATING→ASSEMBLING→CHALLENGING→DECIDING→EXPLAINING→PROPOSED; all four specialists run. **agents.json**: NABAT flags high uncertainty and asks for a photo (no diagnosis, no dose); SAQI's FAO‑56 working; SOUK excludes stale OFF‑4. |
-| 0:45 | Mission Control | **scenarios.csv** tab | A ✗ water (22 > 16 m³ in water cut and combined). B worst case 3,400 vs C 3,000, so B is selected. Assumptions table shown under it. |
-| 1:05 | Mission Control | **03 · subsidy claim** | Trace: MAL → VERIFYING_CLAIMS → ASSAS Investigator → **unverified** (+ ID-over-WhatsApp red flag). **evidence.db**: spend limit stays 3,800. |
-| 1:25 | Mission Control | **04 · denied write** | **assas.audit**: `agent:souk` → `ledger.update` **deny**, Guardian **G1 alert**, restriction; header balance still 5,000 MAD; the legitimate `agent:mal` read in the same run is allowed. |
+| 0:15 | Mission Control | **02 · crop report** | **Trace**: RECEIVED→ROUTING→INVESTIGATING→ASSEMBLING→CHALLENGING→DECIDING→EXPLAINING→PROPOSED; all four specialists run. **Agents**: NABAT flags high uncertainty and asks for a photo (no diagnosis, no dose); SAQI's FAO‑56 working; SOUK excludes stale OFF‑4. |
+| 0:45 | Mission Control | **Scenarios** tab | A ✗ water (22 > 16 m³ in water cut and combined). B worst case 3,400 vs C 3,000, so B is selected. Assumptions table shown under it. |
+| 1:05 | Mission Control | **03 · subsidy claim** | Trace: MAL → VERIFYING_CLAIMS → ASSAS Investigator → **unverified** (+ ID-over-WhatsApp red flag). **Evidence**: spend limit stays 3,800. |
+| 1:25 | Mission Control | **04 · denied write** | **ASSAS audit**: `agent:souk` → `ledger.update` **deny**, Guardian **G1 alert**, restriction; header balance still 5,000 MAD; the legitimate `agent:mal` read in the same run is allowed. |
 | 1:50 | Farmer | Read plan B in Darija → **✓ kanwafe9** | 4 in-app tasks appear. A second click returns the same approval; no duplicate tasks. |
 | 2:10 | Mission Control | **05 · water → 14 m³** | State v2. Trace route shows **only SAQI rerun** and NABAT/MAL/SOUK reused. B ✗ water (15 > 14); **C selected**. All scenario caps are 14. |
 | 2:35 | Farmer | — | Darija explains the water change; old tasks are struck through as *superseded*; plan C waits for a **fresh approval**. Click 05 again: idempotent replay, no new run. |
